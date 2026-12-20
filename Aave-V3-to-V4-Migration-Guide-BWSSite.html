@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Your Aave Positions to V4: A Simple Guide | Block Wall Street</title>
+<meta name="description" content="A plain-language guide to moving your Aave positions from Version 3 to Version 4 with Aave Migrate.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1128'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='30' fill='%23d4af37'%3EBWS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1128; --navy-2:#101a3a; --navy-3:#16224b;
+    --gold:#d4af37; --gold-soft:#e8cd7a;
+    --text:#e9ecf5; --muted:#a9b2cc; --line:#27346b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--navy); color:var(--text);
+    font-family:'Barlow',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+    font-size:18px; line-height:1.65;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 22px}
+  header.hero{
+    background:linear-gradient(180deg,var(--navy-3),var(--navy));
+    border-bottom:2px solid var(--gold); padding:56px 0 44px;
+  }
+  .brand{font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+  h1{
+    font-family:'Bebas Neue',Impact,sans-serif; font-weight:400;
+    font-size:clamp(40px,8vw,72px); line-height:1.02; letter-spacing:.02em;
+    margin:12px 0 14px; color:#fff;
+  }
+  h1 span{color:var(--gold)}
+  .sub{color:var(--muted); max-width:640px; margin:0}
+  nav.toc{
+    background:var(--navy-2); border:1px solid var(--line); border-radius:12px;
+    padding:18px 22px; margin:30px 0 8px;
+  }
+  nav.toc strong{font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+  nav.toc ol{margin:10px 0 0; padding-left:22px; columns:2; column-gap:30px}
+  nav.toc a{color:var(--text); text-decoration:none}
+  nav.toc a:hover{color:var(--gold)}
+  section{padding:34px 0 6px}
+  h2{
+    font-family:'Bebas Neue',Impact,sans-serif; font-weight:400; font-size:38px;
+    letter-spacing:.03em; margin:0 0 14px; color:var(--gold);
+  }
+  h2::after{content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:8px}
+  p{margin:0 0 16px}
+  .lead{font-size:20px; color:#fff}
+  ul,ol{padding-left:24px; margin:0 0 16px}
+  li{margin-bottom:9px}
+  li::marker{color:var(--gold)}
+  .callout{
+    background:var(--navy-2); border-left:4px solid var(--gold);
+    border-radius:0 10px 10px 0; padding:14px 18px; margin:0 0 18px;
+  }
+  .kinds{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 16px}
+  .kind{background:var(--navy-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .kind b{display:block; font-family:'Bebas Neue',Impact,sans-serif; font-weight:400; font-size:24px; letter-spacing:.04em; color:var(--gold); margin-bottom:4px}
+  .kind p{margin:0; font-size:16.5px; color:var(--muted)}
+  ul.check{list-style:none; padding-left:0}
+  ul.check li{display:flex; gap:12px; align-items:flex-start; background:var(--navy-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+  ul.check input{margin-top:6px; width:18px; height:18px; accent-color:var(--gold); flex:none}
+  ul.check label{cursor:pointer}
+  ol.steps{list-style:none; counter-reset:s; padding-left:0}
+  ol.steps li{counter-increment:s; position:relative; background:var(--navy-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 62px}
+  ol.steps li::before{
+    content:counter(s); position:absolute; left:14px; top:12px; width:34px; height:34px; border-radius:50%;
+    background:var(--gold); color:var(--navy); font-family:'Bebas Neue',Impact,sans-serif; font-size:22px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  b.k,strong{color:#fff}
+  .tag{font-family:'DM Mono',monospace; font-size:14px; background:var(--navy-3); color:var(--gold-soft); border:1px solid var(--line); border-radius:6px; padding:1px 7px; white-space:nowrap}
+  table{width:100%; border-collapse:collapse; background:var(--navy-2); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0 0 16px}
+  th,td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); background:var(--navy-3)}
+  td:first-child{color:#fff; font-weight:600; white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .src{font-size:15px; color:var(--muted)}
+  .src a{color:var(--gold-soft)}
+  footer{border-top:1px solid var(--line); margin-top:40px; padding:26px 0 48px; color:var(--muted); font-size:14px}
+  footer .brand{display:block; margin-bottom:6px}
+  @media (max-width:640px){
+    body{font-size:17px}
+    nav.toc ol{columns:1}
+    .kinds{grid-template-columns:1fr}
+    td:first-child{white-space:normal}
+    ol.steps li{padding-left:56px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Block Wall Street &middot; Community Guide</div>
+    <h1>Moving Your Aave Positions <span>to V4</span></h1>
+    <p class="sub">A simple, step-by-step guide to using Aave Migrate, the new tool that moves your deposits and loans from Aave Version 3 to Version 4.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="Contents">
+    <strong>In this guide</strong>
+    <ol>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#earn">How to move an Earn position</a></li>
+      <li><a href="#borrow">How to move a Borrow position</a></li>
+      <li><a href="#costs">Costs and things to keep in mind</a></li>
+      <li><a href="#words">Word list</a></li>
+    </ol>
+  </nav>
+
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p class="lead">Aave Migrate lets you move your Aave positions from the older Version 3 (V3) to the new Version 4 (V4) in one guided flow, with no need to undo and rebuild each position by hand.</p>
+    <p>Aave is a lending platform on the blockchain. You can deposit crypto to earn interest, or you can borrow money by putting up crypto you already own as security. No bank sits in the middle, and your funds stay tied to your own wallet.</p>
+    <p>Aave has two versions running side by side. Your current positions most likely live on V3, which you manage in the Aave V3 web app. The new V4 is managed in a separate app called Aave Pro. Before Aave Migrate, moving a loan to V4 meant paying back the debt, taking out your collateral, putting it into V4 and borrowing again, each as its own transaction. Aave Migrate now does all of that for you and shows a preview before you confirm anything.</p>
+    <p>There are two kinds of positions, and this guide covers both:</p>
+    <div class="kinds">
+      <div class="kind"><b>Earn position</b><p>Crypto you have deposited so it earns interest.</p></div>
+      <div class="kind"><b>Borrow position</b><p>A loan backed by crypto you have deposited as collateral. Collateral is the security that protects the lender if the loan is not repaid.</p></div>
+    </div>
+  </section>
+
+  <section id="before">
+    <h2>Before you start</h2>
+    <p>A few minutes of preparation will make the move smooth. Check each item below first.</p>
+    <ul class="check">
+      <li><input type="checkbox" id="c1"><label for="c1">You have an open position on Aave V3 (something deposited, or a loan).</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Your wallet is connected to the Aave V3 web app, and it is the same wallet that holds the position.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">You have a small amount of the network&rsquo;s gas token in that wallet to pay the network fee.</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">You know whether you want to move the whole position or only part of it.</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">For a loan, you have checked your health factor. This is a safety number that shows how close your collateral is to being sold. A higher number is safer.</label></li>
+    </ul>
+  </section>
+
+  <section id="earn">
+    <h2>How to move an Earn position</h2>
+    <p>Follow these steps if you have crypto deposited that earns interest.</p>
+    <ol class="steps">
+      <li>Open the Aave V3 web app and go to the <span class="tag">Migrate</span> page. Your deposits are listed in the <span class="tag">Earn</span> section.</li>
+      <li>Find the asset you want to move and select <span class="tag">Migrate</span> next to it. The page shows your current interest rate (APY) beside the rate on V4, so you can compare them.</li>
+      <li>Choose a destination. Aave lists the V4 Liquidity Hubs that accept your asset, along with each one&rsquo;s current rate, its seven-day average rate and its total deposits. The highest rate carries a <span class="tag">Best APY</span> label. Hubs that cannot take your asset appear under <span class="tag">Unavailable Hubs</span>.</li>
+      <li>Set the amount to move. You can move part of your balance or all of it.</li>
+      <li>Decide whether the asset should count as collateral on V4. Collateral is what you can borrow against, so turn this on only if you plan to borrow with it.</li>
+      <li>Read the preview. It places your V3 position and your new V4 position side by side, including the rate, the estimated yearly earnings and your collateral.</li>
+      <li>Select <span class="tag">Migrate</span>. Your wallet opens and asks you to approve and sign the transaction.</li>
+      <li>Wait for the confirmation screen, which shows the amount, its value and the new rate. When it finishes, select the button to open your new position in <strong>Aave Pro</strong>.</li>
+    </ol>
+  </section>
+
+  <section id="borrow">
+    <h2>How to move a Borrow position</h2>
+    <p>Follow these steps if you have a loan backed by collateral. The collateral and the debt always move together as one unit.</p>
+    <ol class="steps">
+      <li>Open the Aave V3 web app and go to the <span class="tag">Migrate</span> page. Your loans are listed in the <span class="tag">Borrow</span> section. For each one, the page shows how your borrow rate and health factor would change.</li>
+      <li>Select <span class="tag">Migrate</span> next to the loan you want to move.</li>
+      <li>Choose a destination market on V4. Each market card shows the rate you can expect and the health factor your position would have there. The market with the lowest borrowing cost carries a <span class="tag">Cheapest APY</span> label.</li>
+      <li>Use the slider to choose how much to move, from 0% to 100%. Aave moves the same share of every collateral asset and every borrowed asset, so your loan stays in proportion.</li>
+      <li>Read the preview carefully. It compares your V3 position and your V4 position line by line, including borrowing power, collateral, amount borrowed, health factor and the network fee. Pay special attention to the health factor, because a lower number means your collateral is closer to being sold.</li>
+      <li>Select <span class="tag">Migrate</span>. Your wallet opens and asks you to approve and sign the transaction.</li>
+      <li>When the success screen appears, select <span class="tag">View Position</span> to open your new loan in <strong>Aave Pro</strong>.</li>
+    </ol>
+  </section>
+
+  <section id="costs">
+    <h2>Costs and things to keep in mind</h2>
+    <p>Aave Migrate charges no fee of its own. Your only cost is the normal network fee for the transaction, which you can see in the preview before you confirm.</p>
+    <p>Some positions cannot move yet. The Migrate page lists them separately and gives a reason next to each one:</p>
+    <ul>
+      <li><strong>Not enough liquidity:</strong> the V4 destination does not have enough funds available right now.</li>
+      <li><strong>High Market Impact:</strong> the position is large enough that moving it could shift interest rates.</li>
+      <li><strong>Unsupported Chain:</strong> V4 is not yet running on the network where your position lives.</li>
+    </ul>
+    <p>A position that cannot move today may become eligible later, because eligibility depends on current market conditions on V4.</p>
+    <div class="callout">
+      <p style="margin-bottom:8px"><strong>Before you confirm, remember these points:</strong></p>
+      <ul style="margin-bottom:0">
+        <li>Migration only goes one way, from V3 to V4.</li>
+        <li>You can move part of a position and leave the rest on V3.</li>
+        <li>Manage migrated positions in Aave Pro, and manage anything left on V3 in the Aave V3 web app.</li>
+        <li>Always compare the preview with your current position before you sign.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="words">
+    <h2>Word list</h2>
+    <table>
+      <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Position</td><td>Your deposit or loan on Aave.</td></tr>
+        <tr><td>APY</td><td>The yearly interest rate, either what you earn or what you pay.</td></tr>
+        <tr><td>Collateral</td><td>Crypto you deposit as security so you can borrow.</td></tr>
+        <tr><td>Health factor</td><td>A safety score for a loan. A higher number is safer, and a low one risks your collateral being sold.</td></tr>
+        <tr><td>Liquidity Hub</td><td>A V4 destination that holds deposits of an asset and shows its own rate.</td></tr>
+        <tr><td>Network fee</td><td>The charge paid to the blockchain for processing your transaction.</td></tr>
+        <tr><td>Aave Pro</td><td>The app where you manage positions on V4.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Source: <a href="https://aave.com/blog/aave-migrate" target="_blank" rel="noopener">Migrate From Aave V3 to Aave V4 With Aave Migrate</a>, Aave, December 2026.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Block Wall Street</span>
+    This guide is for education only and is not financial advice. Always review each preview and understand the risks before you sign a transaction.
+  </div>
+</footer>
+
+</body>
+</html>
